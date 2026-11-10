@@ -24,21 +24,23 @@
                 <a class="horizontalOnly" href="/blog/tags/all"><h4><u>Blog</u></h4></a>
                 <a class="horizontalOnly" href="/resume"><h4>Resume</h4></a>
             </div>
-            <h2 id="mainTitle"><!--title_placeholder--></h2>
-            <div id="tagContainer" class="entryOuterContainer">
-                <div id="tagButtons">
-                    <h5 id="browseByTag"><i>Tags:</i></h5>
-                    <!--tag_button_placeholder-->
+            <div id="postContentContainer">
+                <h2 id="mainTitle"><!--title_placeholder--></h2>
+                <div id="tagContainer" class="entryOuterContainer">
+                    <div id="tagButtons">
+                        <h5 id="browseByTag"><i>Tags:</i></h5>
+                        <!--tag_button_placeholder-->
+                    </div>
                 </div>
-            </div>
-            <div id="postText">
-                <!--content_placeholder-->
-            </div>
-            <a id="linkToTop" class="buttonLink" href="#">
-                <div class="green ball">
-                    <h4>Top</h4>
+                <div id="bodyContentContainer">
+                    <!--content_placeholder-->
                 </div>
-            </a>
+                <a id="linkToTop" class="buttonLink" href="#">
+                    <div class="green ball">
+                        <h4>Top</h4>
+                    </div>
+                </a>
+            </div>
         </div>
     </body>
 </html>

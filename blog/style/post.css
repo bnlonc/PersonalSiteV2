@@ -1,7 +1,13 @@
+#mainContainer {
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+}
+
 #mainTitle {
+	margin-top: 0;
 	margin-bottom: 10px;
 	@media not screen and (min-width: 1280px) {
-		margin-top: 0;
 		margin-left: 20px;
 		width: 600px;
 	}
@@ -36,20 +42,24 @@
 	margin: 0;
 }
 
-#postText {
+#postContentContainer {
+	@media screen and (min-width: 1280px) {
+		width: 60%;
+		
+	}
 	@media not screen and (min-width: 1280px) {
 		padding: 0 20px;
 	}
 }
 
-img, video {
-	@media screen and (min-width: 1280px) {
-		width: 60%;
-		margin-left: 20%;
-	}
-	@media not screen and (min-width: 1280px) {
-		width: 100%;
-	}
+p:has(> img), video, .youtubeEmbed {
+	width: 85%;
+	margin-left: 7.5%;
+}
+
+img {
+	width: 100%;
+	margin: 0%;
 }
 
 img:not(#noRadius), video:not(#noRadius), .youtubeEmbed {
@@ -58,14 +68,6 @@ img:not(#noRadius), video:not(#noRadius), .youtubeEmbed {
 
 .youtubeEmbed {
 	aspect-ratio: 16/9;
-	@media screen and (min-width: 1280px) {
-		padding: 0;
-		width: 60%;
-		margin-left: 20%;
-	}
-	@media not screen and (min-width: 1280px) {
-		width: 100%;
-	}
 }
 
 blockquote > p {

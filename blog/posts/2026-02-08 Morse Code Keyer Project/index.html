@@ -24,17 +24,18 @@
                 <a class="horizontalOnly" href="/blog/tags/all"><h4><u>Blog</u></h4></a>
                 <a class="horizontalOnly" href="/resume"><h4>Resume</h4></a>
             </div>
-            <h2 id="mainTitle">DIY Morse Code Keyer Project</h2>
-            <div id="tagContainer" class="entryOuterContainer">
-                <div id="tagButtons">
-                    <h5 id="browseByTag"><i>Tags:</i></h5>
-                    <a class="orange pill" href="/blog/tags/all"><h5>All</h5></a>
+            <div id="postContentContainer">
+                <h2 id="mainTitle">DIY Morse Code Keyer Project</h2>
+                <div id="tagContainer" class="entryOuterContainer">
+                    <div id="tagButtons">
+                        <h5 id="browseByTag"><i>Tags:</i></h5>
+                        <a class="orange pill" href="/blog/tags/all"><h5>All</h5></a>
 <a class="orange pill" href="/blog/tags/tech"><h5>Tech</h5></a>
 <a class="orange pill" href="/blog/tags/radio"><h5>Radio</h5></a>
+                    </div>
                 </div>
-            </div>
-            <div id="postText">
-                <p>Keen-eyed readers will know that I'm a Technician-class amateur radio operator. Right now, my goals in this space are to upgrade to General class and to learn Morse code. Morse code (also called Continuous Wave, or CW) had almost entirely fallen out of commercial and military use by the turn of the 21st century, but it remains a pillar of amateur radio. It persists among hams because it's a rewarding art form in and of itself and it can punch through signal-to-noise ratios that would render most other modes unusable.</p>
+                <div id="bodyContentContainer">
+                    <p>Keen-eyed readers will know that I'm a Technician-class amateur radio operator. Right now, my goals in this space are to upgrade to General class and to learn Morse code. Morse code (also called Continuous Wave, or CW) had almost entirely fallen out of commercial and military use by the turn of the 21st century, but it remains a pillar of amateur radio. It persists among hams because it's a rewarding art form in and of itself and it can punch through signal-to-noise ratios that would render most other modes unusable.</p>
 <p>Traditionally, Morse code was transmitted with a straight key. Electrically, a straight key is just a momentary switch. When you press the key down, the circuit closes, and the transmitter starts sending a tone down the line or through the air. When you release the key, the circuit opens and the tone stops. It's a dead simple setup, and it just works. However, it takes a lot of practice to get all of the timing and spacing just right, as you're in charge of producing all aspects of the code yourself. An amateur can typically only get to around 20 words per minute (WPM) on a straight key.</p>
 <p>These days, most CW operators use an automatic or semi-automatic key. The most common automatic setup for modern hams is a key with two paddles connected to the transmitter through an automatic keyer. In this configuration, holding the left paddle causes the keyer to send a string of dots to the transmitter, and holding the right paddle causes the keyer to send dashes. When both are held, the keyer alternates between dots and dashes.</p>
 <video controls src="../../assets/2026-02-08/k3%20demo.mp4" alt="LogiKey K3 demo" class="noRadius"></video>
@@ -212,12 +213,13 @@ void loop() {
 <p>This was a fun little side project. The finished product is a nice desk toy if nothing else, and it should have me practicing the code more, if only due to creator bias. If I were to do it again, the first thing I'd change would be the process I used for physical construction. I'd definitely make sure to work more carefully with the CA glue I used to avoid getting that white residue everywhere as it dried. I'd also spend the $15 on a set of Dremel drill bits sooner, as I wasted a good amount of time trying to cut holes in the tins with the grinding bits I already had. </p>
 <p>Ultimately, I think the project was a success, as I was happy enough with it to sell my old keyer to another ham after it was all said and done. </p>
 <p>Stay tuned for the satellite radio project I promised :)</p>
-            </div>
-            <a id="linkToTop" class="buttonLink" href="#">
-                <div class="green ball">
-                    <h4>Top</h4>
                 </div>
-            </a>
+                <a id="linkToTop" class="buttonLink" href="#">
+                    <div class="green ball">
+                        <h4>Top</h4>
+                    </div>
+                </a>
+            </div>
         </div>
     </body>
 </html>
