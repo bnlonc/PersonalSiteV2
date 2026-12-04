@@ -44,7 +44,7 @@
 
 #postContentContainer {
 	@media screen and (min-width: 1280px) {
-		width: 60%;
+		width: 720px;
 		
 	}
 	@media not screen and (min-width: 1280px) {
@@ -98,7 +98,12 @@ blockquote > p {
 	width: 100%;
 }
 
+pre:has(> code) {
+	display: flex;
+	overflow-x: auto;
+}
+
 code {
 	white-space: pre-wrap;
-	overflow-wrap: break-word;
+	flex: 0 0 auto;
 }

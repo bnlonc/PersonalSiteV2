@@ -79,14 +79,15 @@ After looking into the timer interrupts supported by the Arduino's Nordic nRF528
 Imagine that you want the Arduino to blink an LED on and off every second while simultaneously sounding a buzzer whenever a button is held down. Start with the naive approach for blinking the LED: 
 
     void blinkLed() {    
-        // Turn the LED on by setting the output pin connected to the LED to the board's 
-        // logic voltage (3.3V)
+        // Turn the LED on by setting the output pin connected to the LED
+        // to the board's logic voltage (3.3V)
         digitalWrite(LED_PIN, HIGH);
 
         // Wait for 500 milliseconds, or half a second 
         delay(500); 
         
-        // Turn the LED off by setting the output pin connected to the LED to zero volts
+        // Turn the LED off by setting the output pin connected to the LED
+        // to zero volts
         digitalWrite(LED_PIN, LOW);
 
         // Wait for 500 milliseconds, or half a second 
@@ -96,7 +97,8 @@ Imagine that you want the Arduino to blink an LED on and off every second while 
 Now imagine that you also have some code that listens to see if your button is being pressed and sets the audio output appropriately: 
 
     void updateBuzzer() {
-        // If the input pin for the button is reading high (meaning the button is pressed)...
+        // If the input pin for the button is reading high (meaning the 
+        // button is pressed)...
         if (digitalRead(BUTTON_INPUT_PIN) == HIGH) {
             // Turn on the buzzer
             digitalWrite(BUZZER_PIN, HIGH);
@@ -110,9 +112,11 @@ Now imagine that you also have some code that listens to see if your button is b
 
 If you call either one of these in the `loop()` function of the Arduino code, it will work exactly as expected. However, if you call them both, you'll run into a problem:
 
-    // This function runs over and over as long as the Arduino is powered on.
+    // This function runs over and over as long as the Arduino is powered
+    // on.
     void loop() {
-        // Enable or disable the buzzer based on whether the button is pressed or not 
+        // Enable or disable the buzzer based on whether the button is
+        // pressed or not 
         updateBuzzer();
 
         // Turn the LED on for half a second, then off for a second
@@ -124,15 +128,16 @@ Do you see it? If you refer back to the definition of `blinkLed()`, that functio
     // We'll need to store some info about the current state of the LED: 
     // Whether the LED is currently on
     bool ledIsOn = true;
-    // The timestamp (in terms of milliseconds since the board turned on) of the last 
-    // time we flipped the LED 
+    // The timestamp (in terms of milliseconds since the board turned on)
+    // of the last time we flipped the LED 
     unsigned long lastLedFlipTimestamp = 0;
 
     void blinkLed() {
         // Grab the current timestamp 
         unsigned long currentTimestamp = millis();
         
-        // If it's been at least 500 milliseconds since we last flipped the LED state...
+        // If it's been at least 500 milliseconds since we last flipped
+        // the LED state...
         if (currentTimestamp - 500 >= lastLedFlipTimestamp) {
             // Flip the LED state...
             if (ledIsOn) {
@@ -142,19 +147,23 @@ Do you see it? If you refer back to the definition of `blinkLed()`, that functio
                 digitalWrite(LED_PIN, HIGH);
                 ledIsOn = true;
             }
-            // and update the timestamp for when we last flipped the LED to now 
+            // and update the timestamp for when we last flipped the LED
+            // to now 
             lastLedFlipTimestamp = currentTimestamp;
         }
     }
 
 Now, the `blinkLed()` function should execute in a fraction of a millisecond. That means we can now put both function calls in `loop()` and get the behaviour we expect!
 
-    // This function runs over and over as long as the Arduino is powered on.
+    // This function runs over and over as long as the Arduino is powered
+    // on.
     void loop() {
-        // Enable or disable the buzzer based on whether the button is pressed or not 
+        // Enable or disable the buzzer based on whether the button is
+        // pressed or not 
         updateBuzzer();
 
-        // If it's been at least 500ms since we last flipped the LED, flip it again
+        // If it's been at least 500ms since we last flipped the LED,
+        // flip it again
         blinkLed();
     }
 
@@ -171,12 +180,15 @@ However, we technically haven't really solved the problem at all. We've just inc
 
 If each run of `loop()` takes 250ms, that's a full quarter of a second of lag and dropped button inputs, which an average person would immediately notice. So, as long as we make sure `loop()` runs at least around 1,000 times per second, it'll feel like the Arduino is doing two things at once. Hence, we have "pseudo-multitasking" -- we can't do true multitasking since we only have one processor core to work with, but this gets us close enough that it makes no odds for this use case. For this application, the very high-level logic is basically the same as the example above: 
 
-    // This function runs over and over as long as the Arduino is powered on.
+    // This function runs over and over as long as the Arduino is powered
+    // on.
     void loop() { 
-        // Check whether the output needs to change and, if so, update the buzzer state 
+        // Check whether the output needs to change and, if so, update
+        // the buzzer state 
         updateBuzzer();
 
-        // Check whether the paddles are pressed and set the keyer state accordingly 
+        // Check whether the paddles are pressed and set the keyer state
+        // accordingly 
         checkPaddleState();
     }
 
